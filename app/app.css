@@ -1,0 +1,46 @@
+nav ul { justify-content: flex-start; gap: clamp(.5rem, 4vw, 2rem); max-width: none }
+main > p:not([class]) { margin-top: 0 }
+.lead + p:not([class]) { margin-top: 1.75rem }
+.marks + div { margin-top: .3rem }
+label { font-weight: 600 }
+.field { max-width: 46rem; margin: 0 0 1.5rem }
+.field .note { margin: .1rem 0 .4rem }
+.field textarea, .field input, .field select { display: block; width: 100%; min-height: 2.75rem; padding: .6rem .75rem; border: 1px solid var(--soft); border-radius: 4px; background: var(--bg); color: inherit; font: inherit }
+.field textarea { field-sizing: content; min-height: 6rem; resize: vertical }
+.jobs { list-style: none; margin: 0 0 2rem; padding: 0; border-top: 1px solid var(--rule) }
+.jobs li { max-width: none; border-bottom: 1px solid var(--rule) }
+.jobs a { display: grid; gap: .1rem 2rem; padding: 1rem 0; text-decoration: none }
+.jobs a:hover .name { text-decoration: underline; text-underline-offset: .2em }
+.name { font-weight: 600; font-size: 1.1875rem }
+.is-waiting { font-weight: 600 }
+.is-approved { color: var(--good); font-weight: 600 }
+.is-stopped, .is-broken { color: var(--stop); font-weight: 600 }
+.key { font: 1.0625rem/1.5 "IBM Plex Mono", ui-monospace, monospace; white-space: nowrap }
+.sheet textarea { display: block; width: 100%; field-sizing: content; min-height: 8rem; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; font-size: clamp(1.1875rem, 2.4vw, 1.4375rem); line-height: 1.55; resize: none }
+.sheet textarea:focus-visible { outline-offset: .75rem }
+.signed { color: var(--good); border-color: var(--good) }
+.asked { max-width: 46rem; margin-bottom: 1.5rem }
+.asked h2 { margin: 0 0 .25rem; font-size: 1rem }
+.open { max-width: 46rem; margin: 1.5rem 0; padding: 1rem 1.25rem; background: var(--stop-bg); color: var(--stop) }
+.open p { margin: 0 } .open ul { margin: .5rem 0 0; padding-left: 1.2rem }
+.case { max-width: 46rem; margin: 0 0 1.5rem; padding: clamp(1rem, 3vw, 1.5rem); border: 0; background: var(--sheet) }
+.case legend { float: left; width: 100%; margin-bottom: .75rem; padding: 0; font-weight: 650 }
+.case legend + * { clear: both }
+.case .field:last-of-type { margin-bottom: 0 }
+.models { display: grid; gap: 0 1.5rem; max-width: 46rem }
+.tick { display: flex; gap: .75rem; max-width: 46rem; margin-bottom: 1.5rem; font-weight: 400 }
+.tick input { flex: none; width: 1.375rem; height: 1.375rem; margin: .1rem 0 0; accent-color: var(--good) }
+.command { max-width: 46rem; margin: .5rem 0 1rem }
+.command pre { margin: 0 0 .5rem; padding: 1rem }
+.results { list-style: none; margin: 0 0 2rem; padding: 0; border-top: 1px solid var(--rule) }
+.results li { display: grid; gap: .25rem 2rem; max-width: none; padding: 1.1rem 0; border-bottom: 1px solid var(--rule) }
+.marks { display: flex; flex-wrap: wrap; gap: .3rem }
+.marks i { width: 1.5rem; height: 1.5rem; border: 2px solid var(--soft); border-radius: 50% }
+.marks .yes { border-color: var(--good); background: var(--good) }
+.marks .bad { border-color: var(--stop); background: linear-gradient(135deg, transparent 44%, var(--stop) 44% 56%, transparent 56%) }
+progress { width: 100%; max-width: 46rem; height: .5rem; accent-color: var(--good) }
+@media (min-width: 40rem) {
+  .jobs a { grid-template-columns: 1fr auto; align-items: baseline }
+  .models { grid-template-columns: 1fr 1fr }
+  .results li { grid-template-columns: minmax(0, 18rem) 1fr; align-items: center }
+}

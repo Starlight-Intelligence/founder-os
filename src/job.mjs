@@ -10,6 +10,23 @@ export function check(text) {
   return { passed: report.composite === 'PASS', findings }
 }
 
+// The structure rules (a title, a link, a next step) are for pages. A reply or a quote does not need them.
+// A claim is the same claim with a wide space or a line break in it, so the text is read twice: line by line, and as one line.
+export function checkWork(text) {
+  const page = text.startsWith('# ')
+  const lines = text.replace(/[^\S\n]+/g, ' ').replace(/ *\n */g, '\n')
+  const joined = lines.replace(/(?<!\n)\n(?!\n)/g, ' ')
+  const findings = check(lines).findings.filter((f) => page || f.gate !== 'structure')
+  const seen = new Set(findings.map((f) => f.match.toLowerCase()))
+  for (const f of check(joined).findings) {
+    const phrase = f.gate === 'regulatedClaims' || f.rule === 'banned-phrase' || f.rule === 'fake-urgency'
+    if (!phrase || seen.has(f.match.toLowerCase())) continue
+    const line = lines.slice(0, joined.toLowerCase().indexOf(f.match.toLowerCase())).split('\n').length
+    findings.push({ ...f, line })
+  }
+  return { passed: findings.length === 0, findings }
+}
+
 export async function fingerprint(text) {
   const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text))
   return [...new Uint8Array(bytes)].map((b) => b.toString(16).padStart(2, '0')).join('')

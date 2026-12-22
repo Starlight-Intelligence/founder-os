@@ -1,5 +1,6 @@
 import { company, draft, request, suggestions } from '../src/company.mjs'
 import { approve, check, createJob, edit, receipt } from '../src/job.mjs'
+import { h, save } from './h.mjs'
 
 const screens = [
   ['today', 'Today'],
@@ -19,15 +20,6 @@ const status = document.querySelector('#status')
 let job = createJob({ title: 'Evening Tea launch page', company: company.name, text: draft })
 let founder = 'Mara'
 
-function h(tag, props = {}, ...children) {
-  const el = document.createElement(tag)
-  for (const [key, value] of Object.entries(props)) {
-    if (key.startsWith('on')) el.addEventListener(key.slice(2), value)
-    else if (value !== false && value != null) el.setAttribute(key, value === true ? '' : value)
-  }
-  el.append(...children.flat().filter((c) => c != null && c !== false))
-  return el
-}
 const link = (to, text) => h('a', { class: 'button', href: `#${to}` }, text)
 // The heading keeps its Markdown mark in the text but not on screen.
 const mark = (text) => (text.startsWith('# ') ? '# ' : '')
@@ -157,16 +149,14 @@ async function receiptScreen() {
     return [h('h1', {}, 'No receipt yet'), h('p', { class: 'intro' }, 'You get one when you approve the launch page.'), link('approval', 'Review the draft')]
   }
   const text = await receipt(job)
-  const save = () => {
-    const url = URL.createObjectURL(new Blob([text], { type: 'text/markdown' }))
-    h('a', { href: url, download: 'evening-tea-receipt.md' }).click()
-    setTimeout(() => URL.revokeObjectURL(url), 1000)
+  const download = () => {
+    save('evening-tea-receipt.md', text)
     status.textContent = 'Receipt downloaded'
   }
   return [
     h('h1', {}, 'Your receipt'),
     h('p', { class: 'intro' }, 'It records what was stopped, who approved the page and the exact words they approved.'),
-    h('button', { type: 'button', class: 'button', onclick: save }, 'Download the receipt'),
+    h('button', { type: 'button', class: 'button', onclick: download }, 'Download the receipt'),
     h('pre', { tabindex: '0', 'aria-label': 'Receipt text' }, text),
   ]
 }

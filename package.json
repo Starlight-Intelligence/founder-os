@@ -1,8 +1,8 @@
 {
   "name": "starlight-founder-os",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
-  "description": "An open workspace where a founder gives AI one job, sees what was checked, and approves before anything goes out.",
+  "description": "Any AI can hand in work. Only the founder can sign it.",
   "license": "MIT",
   "type": "module",
   "engines": { "node": ">=22" },

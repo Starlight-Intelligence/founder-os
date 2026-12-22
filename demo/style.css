@@ -12,7 +12,7 @@
 [hidden] { display: none !important }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 1.0625rem/1.55 "Instrument Sans", system-ui, sans-serif }
 header, nav, main { max-width: 68rem; margin: 0 auto; padding-inline: clamp(1rem, 4vw, 2.5rem) }
-header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .1rem 2rem; padding-top: 1.1rem }
+header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .1rem 2rem; padding-top: 1.1rem }
 header p { margin: 0 }
 .brand { font-weight: 650 }
 .notice, .note, .type, .links { color: var(--soft); font-size: .9375rem }
@@ -27,6 +27,7 @@ h2 { font-size: 1.125rem; margin: 2.5rem 0 .5rem }
 p, li, dd { max-width: 62ch }
 a { color: inherit }
 :focus-visible { outline: 3px solid var(--good); outline-offset: 2px }
+main:focus-visible { outline: 0 }
 .button, button { display: inline-flex; align-items: center; min-height: 2.75rem; padding: .5rem 1.1rem; border: 1px solid var(--act); border-radius: 4px; background: var(--act); color: var(--act-ink); font: inherit; font-weight: 600; text-decoration: none; cursor: pointer }
 .button:hover, button:hover { opacity: .86 }
 button:disabled { background: transparent; color: var(--soft); border-color: var(--rule); cursor: not-allowed; opacity: 1 }
@@ -65,3 +66,32 @@ pre { margin: 1.5rem 0 0; padding: clamp(1rem, 3vw, 1.75rem); background: var(--
   .decide { position: sticky; top: 1.5rem }
   .records > div { display: grid; grid-template-columns: 17rem 1fr; gap: 2rem }
 }
+.tool { font-size: .9375rem }
+.tool a { display: inline-flex; align-items: center; min-height: 2.75rem }
+.button.plain { background: transparent; color: var(--ink); border-color: var(--soft) }
+.choice { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; margin-top: 2.5rem }
+.choice section { padding: clamp(1.25rem, 4vw, 2.25rem); background: var(--sheet) }
+.choice h2 { margin-top: 0; font-size: 1.375rem }
+.pick { margin: 1.25rem 0 } .pick label { font-weight: 600 } .pick p { margin: .15rem 0 .6rem }
+.pick input { max-width: 100%; min-height: 2.75rem; font: inherit; color: inherit }
+.pick input::file-selector-button { min-height: 2.75rem; padding: .5rem 1rem; margin-right: .75rem; border: 1px solid var(--soft); border-radius: 4px; background: transparent; color: inherit; font: inherit; cursor: pointer }
+.problem { color: var(--stop); font-weight: 600 } .problem:empty { display: none }
+.count { font-size: 1.125rem; letter-spacing: 0; margin-bottom: 1rem }
+.words { display: block; white-space: pre-wrap; overflow-wrap: anywhere }
+.facts { max-width: 46rem; margin: 0 0 1.25rem; color: var(--soft); font-size: .9375rem }
+.facts summary { min-height: 2.75rem; display: list-item; padding: .6rem 0; cursor: pointer; color: var(--ink) }
+.sheet { max-width: 46rem; padding: clamp(1.5rem, 5vw, 3.25rem); background: var(--sheet) }
+.sheet .words { font-size: clamp(1.1875rem, 2.4vw, 1.4375rem); line-height: 1.55; max-width: 34em }
+.line-to-sign { width: min(17rem, 80%); margin: 4.5rem 0 0; padding-top: .4rem; border-top: 1px solid var(--ink); color: var(--soft); font-size: .9375rem }
+.answers { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem }
+.refuse { max-width: 46rem; margin-top: 1.25rem }
+.refuse label { font-weight: 600 }
+.refuse input { display: block; width: 100%; min-height: 2.75rem; margin: .4rem 0 .9rem; padding: .5rem .75rem; border: 1px solid var(--soft); border-radius: 4px; background: var(--bg); color: inherit; font: inherit }
+.fact { display: grid; grid-template-columns: 1.5rem 1fr; gap: .9rem; max-width: 46rem; padding: 1.1rem 0; border-top: 1px solid var(--rule); cursor: pointer }
+.fact input { width: 1.375rem; height: 1.375rem; margin: .15rem 0 0; accent-color: var(--good) }
+.fact + button { margin-top: 1rem }
+.fact .words { margin-top: .35rem }
+.score { list-style: none; margin: 0 0 1rem; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem 2.5rem; font-size: 1.125rem }
+.score b { font-size: clamp(1.75rem, 5vw, 2.5rem); font-weight: 650; font-variant-numeric: tabular-nums }
+.reveal { padding-left: 1.6rem } .reveal li { padding: .9rem 0 .9rem .3rem; border-top: 1px solid var(--rule) } .reveal p { margin: .1rem 0 }
+@media (min-width: 52rem) { .choice { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) } }
