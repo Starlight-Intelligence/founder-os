@@ -1,0 +1,67 @@
+@font-face { font-family: "Instrument Sans"; src: url(fonts/instrument-sans.woff2) format("woff2"); font-weight: 400 700; font-display: swap }
+@font-face { font-family: "IBM Plex Mono"; src: url(fonts/ibm-plex-mono.woff2) format("woff2"); font-display: swap }
+:root {
+  --bg: #fff; --sheet: #efede7; --ink: #070a10; --soft: #555b66; --rule: #d5d4cf;
+  --stop: #a92b1d; --stop-bg: #fbe4df; --good: #0b6672; --good-bg: #dcf1f4; --act: #070a10; --act-ink: #fff;
+}
+@media (prefers-color-scheme: dark) { :root {
+  --bg: #070a10; --sheet: #141922; --ink: #efede7; --soft: #a5abb7; --rule: #2b323e;
+  --stop: #ff9d8d; --stop-bg: #3a1712; --good: #82d8e6; --good-bg: #0c2f36; --act: #f0c87e; --act-ink: #070a10;
+} }
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 1.0625rem/1.55 "Instrument Sans", system-ui, sans-serif }
+header, nav, main { max-width: 68rem; margin: 0 auto; padding-inline: clamp(1rem, 4vw, 2.5rem) }
+header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .1rem 2rem; padding-top: 1.1rem }
+header p { margin: 0 }
+.brand { font-weight: 650 }
+.notice, .note, .type, .links { color: var(--soft); font-size: .9375rem }
+nav { border-bottom: 1px solid var(--rule); margin-top: .5rem }
+nav ul { display: flex; list-style: none; margin: 0 -.4rem; padding: 0; justify-content: space-between; max-width: 34rem }
+nav a { display: block; padding: .75rem .4rem; color: var(--soft); text-decoration: none; border-bottom: 3px solid transparent; font-size: clamp(.875rem, 3.9vw, 1.0625rem) }
+nav a:hover { color: var(--ink) }
+nav a[aria-current] { color: var(--ink); font-weight: 600; border-color: currentColor }
+main { padding-block: clamp(1.75rem, 5vw, 3.5rem) 5rem; outline: 0 }
+h1 { font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.08; letter-spacing: -.025em; font-weight: 600; margin: 0 0 1.5rem; text-wrap: balance }
+h2 { font-size: 1.125rem; margin: 2.5rem 0 .5rem }
+p, li, dd { max-width: 62ch }
+a { color: inherit }
+:focus-visible { outline: 3px solid var(--good); outline-offset: 2px }
+.button, button { display: inline-flex; align-items: center; min-height: 2.75rem; padding: .5rem 1.1rem; border: 1px solid var(--act); border-radius: 4px; background: var(--act); color: var(--act-ink); font: inherit; font-weight: 600; text-decoration: none; cursor: pointer }
+.button:hover, button:hover { opacity: .86 }
+button:disabled { background: transparent; color: var(--soft); border-color: var(--rule); cursor: not-allowed; opacity: 1 }
+.lead { padding: clamp(1.25rem, 4vw, 2.25rem); background: var(--good-bg) }
+.lead.stop { background: var(--stop-bg) }
+.tag { margin: 0; font-weight: 650; color: var(--good) }
+.stop .tag { color: var(--stop) }
+.big { font-size: clamp(1.25rem, 3.5vw, 1.75rem); line-height: 1.3; margin: .25rem 0 1.25rem; max-width: 30ch }
+.rows { list-style: none; padding: 0; margin: 0 }
+.rows li { padding: .7rem 0; border-bottom: 1px solid var(--rule); max-width: none }
+.steps { padding-left: 1.4rem } .steps li { margin: .4rem 0 }
+blockquote { margin: 0; padding: 1rem 1.25rem; background: var(--sheet); max-width: 62ch }
+.intro { font-size: 1.1875rem; margin: -.5rem 0 1.5rem }
+.split { display: grid; gap: 1.5rem }
+.paper { background: var(--sheet); padding: clamp(.75rem, 3vw, 2rem) }
+.line textarea { display: block; width: 100%; field-sizing: content; resize: none; overflow: hidden; min-height: 2.75rem; padding: .5rem .75rem; border: 1px solid transparent; border-radius: 4px; background: transparent; color: inherit; font: inherit }
+.line textarea:hover { border-color: var(--soft) }
+.title textarea { font-size: 1.375rem; font-weight: 600; line-height: 1.3 }
+.stopped { background: var(--stop-bg); margin: .35rem 0; padding: .25rem 0 .9rem }
+.why { padding-inline: .8rem } .why:empty { display: none }
+.why p { margin: 0 0 .6rem; color: var(--stop) }
+.state { margin: 0; font-size: 1.375rem; font-weight: 650 }
+.state.bad { color: var(--stop) } .state.ok { color: var(--good) }
+.help { margin: .35rem 0 1.1rem }
+.decide label { display: block; margin-bottom: .75rem; font-weight: 600 }
+.decide input { display: block; width: 100%; min-height: 2.75rem; margin-top: .3rem; padding: .5rem .75rem; border: 1px solid var(--soft); border-radius: 4px; background: var(--bg); color: inherit; font: inherit }
+.records { margin: 0 }
+.records > div { padding: .9rem 0; border-top: 1px solid var(--rule) }
+dt { font-weight: 600; font-size: 1.1875rem } .type { display: block; font-weight: 400 }
+dd { margin: 0 } dd p { margin: .15rem 0 }
+pre { margin: 1.5rem 0 0; padding: clamp(1rem, 3vw, 1.75rem); background: var(--sheet); font: .875rem/1.6 "IBM Plex Mono", ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere }
+.skip { position: absolute; left: -99rem } .skip:focus { left: 1rem; top: .5rem; background: var(--bg); padding: .5rem 1rem; z-index: 1 }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+@media (min-width: 52rem) {
+  .split { grid-template-columns: minmax(0, 1fr) 17rem; gap: 3rem; align-items: start }
+  .decide { position: sticky; top: 1.5rem }
+  .records > div { display: grid; grid-template-columns: 17rem 1fr; gap: 2rem }
+}

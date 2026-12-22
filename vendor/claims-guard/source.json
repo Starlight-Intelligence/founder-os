@@ -1,0 +1,7 @@
+{
+  "repository": "https://github.com/frankxai/agentic-business-os",
+  "path": "packs/claims-guard-pack/scripts/claims-guard.mjs",
+  "commit": "ba404c30d0d3aff49586a1257b2e441f005aaf6e",
+  "sha256": "1ae9bf22298ab765b36e98e0d8af5f3c0fd087f19bc8d8383e487b3388670879",
+  "license": "MIT"
+}

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Give AI one job, see what was stopped, approve it and keep the receipt. A demo with a fictional company.">
+<title>Starlight Founder OS demo</title>
+<link rel="preload" href="fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>globalThis.process ??= { argv: [] }</script>
+<script type="importmap">{"imports":{"node:fs":"./node-stub.mjs","node:path":"./node-stub.mjs"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header>
+  <p class="brand">Starlight Founder OS</p>
+  <p class="notice">Demo. Nettle &amp; Dusk is fictional. The check is real.</p>
+</header>
+<nav aria-label="Demo screens"><ul id="nav"></ul></nav>
+<main id="main" tabindex="-1"><noscript>This demo needs JavaScript, because the check runs in your browser.</noscript></main>
+<p id="status" class="sr" role="status"></p>
+<script type="module" src="app.mjs"></script>
+</body>
+</html>
