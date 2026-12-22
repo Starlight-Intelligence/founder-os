@@ -8,8 +8,8 @@ export function h(tag, props = {}, ...children) {
   return el
 }
 
-export function save(name, text) {
-  const url = URL.createObjectURL(new Blob([text], { type: 'text/markdown' }))
+export function save(name, text, type = 'text/markdown') {
+  const url = URL.createObjectURL(new Blob([text], { type }))
   h('a', { href: url, download: name }).click()
   setTimeout(() => URL.revokeObjectURL(url), 1000)
 }

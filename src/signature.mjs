@@ -16,14 +16,18 @@ function below(n) {
 }
 
 export function createTest({ ai, own }, random = below) {
-  const clean = (list) => list.map((text) => text.replace(/\r\n/g, '\n').trim())
+  // A piece can be plain text, or a text with what was asked and, for AI, who made it.
+  const clean = (piece) => {
+    const { text, ...more } = typeof piece === 'string' ? { text: piece } : piece
+    return { ...more, text: text.replace(/\r\n?/g, '\n').trim() }
+  }
   const pieces = [
-    ...clean(ai).map((text) => ({ text, by: 'ai' })),
-    ...clean(own).map((text) => ({ text, by: 'own' })),
+    ...ai.map((piece) => ({ ...clean(piece), by: 'ai' })),
+    ...own.map((piece) => ({ ...clean(piece), by: 'own' })),
   ]
-  if (!ai.length || !own.length) throw new Error('The test needs pieces by AI and pieces of your own.')
+  if (!ai.length || !(own.length || ai.some((p) => p.alsoOwn))) throw new Error('The test needs pieces by AI and pieces of your own.')
   if (pieces.some((p) => !p.text)) throw new Error('One of the pieces is empty.')
-  if (new Set(pieces.map((p) => p.text)).size !== pieces.length) throw new Error('Two of the pieces are the same.')
+  if (new Set(pieces.map((p) => JSON.stringify([p.request, p.text]))).size !== pieces.length) throw new Error('Two of the pieces are the same.')
   for (let i = pieces.length - 1; i > 0; i--) {
     const j = random(i + 1)
     ;[pieces[i], pieces[j]] = [pieces[j], pieces[i]]
