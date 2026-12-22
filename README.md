@@ -16,6 +16,20 @@ npm start
 
 Open http://localhost:4173. An AI worker has drafted a launch page for a small tea company, and two lines in it should never go out. Find them, fix them, approve the page and download the receipt.
 
+## Take the signature test
+
+Before AI work goes out under your name, find out whether you would sign it. Run `npm start` and open http://localhost:4173/demo/signature.html.
+
+You read pieces without knowing who wrote them. Some are by AI and some are your own. For each one you answer one question: would you sign this? Then you check the facts in the AI pieces you signed.
+
+The rules are fixed before you start:
+
+- You sign at least 10 of 12 AI pieces.
+- No AI piece you signed has a wrong price, fact or promise.
+- If you turn down 3 or more of your own 8, the test does not count. Your written rules are not clear enough yet.
+
+Try the invented sample or use your own files. They stay in your browser. The test shows whether you would sign the work. It is too small to find problems that happen rarely, and you may recognise some of your own pieces.
+
 ## What is real
 
 | Part | State |
@@ -23,6 +37,7 @@ Open http://localhost:4173. An AI worker has drafted a launch page for a small t
 | The check that stops the page | Real. [Claims Guard](https://github.com/frankxai/agentic-business-os/tree/main/packs/claims-guard-pack) runs in your browser |
 | The approval | Real. It covers the exact words. Change one and the approval is gone |
 | The receipt | Real. It records what was stopped, who approved and a fingerprint of the text |
+| The signature test | Real. It works with your own text files |
 | The company and its people | Fictional |
 | The AI draft and the safer wording | Written in advance. No AI model runs |
 | Publishing | Not built |

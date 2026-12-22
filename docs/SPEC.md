@@ -28,6 +28,18 @@ The first version is done when a person who has never seen it finishes the demo 
 
 The code for rules 1 to 4 is in `src/job.mjs`, with tests in `test/job.test.mjs`.
 
+## The signature test
+
+It answers one question: is this AI ready to work under my name? The rules are in `src/signature.mjs`, with tests in `test/signature.test.mjs`.
+
+1. The pieces are shuffled, and nobody sees who wrote them until every piece has an answer.
+2. Turning a piece down needs a reason.
+3. The AI passes when the owner signs five of every six pieces, 10 of 12 in a full test, and no signed piece has a wrong price, fact or promise.
+4. When the owner turns down more than a quarter of their own work, there is no result. The written rules come first.
+5. Fewer than 12 AI pieces or 8 own pieces is always shown as practice.
+
+Why 10 of 12: work that is good 9 times in 10 passes this count 89% of the time. Work that is good 6 times in 10 passes 8% of the time. That is enough to decide whether to start, and too little to promise that nothing goes wrong. The count for work that is good 7 times in 10 is 25%, so keep checking after the test.
+
 ## Limits
 
 - Nothing is stored. Reloading the page starts again.

@@ -7,7 +7,8 @@ Starlight Founder OS is a public repository. Read `docs/SPEC.md` before changing
 | Path | Content |
 |---|---|
 | `src/job.mjs` | Check, approval and receipt. No browser code |
-| `src/company.mjs` | The fictional company |
+| `src/signature.mjs` | The signature test: shuffle, answers, result and report. No browser code |
+| `src/company.mjs`, `src/signature-sample.mjs` | The fictional company |
 | `demo/` | The screens. Plain HTML, CSS and JavaScript, no build step |
 | `vendor/claims-guard/` | Unmodified copy. Change it in agentic-business-os, then update the copy and `source.json` together |
 
